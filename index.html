@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background: linear-gradient(pink,rgb(209, 64, 253));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        font-family: sans-serif;
+    }
+    .container{
+        background-color: black;
+        border-radius: 3px;
+        width: 70%;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: 0 0 5px 0 black;
+}
+    .header{
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+    .span{
+        color: white;
+}
+    input{
+        padding: 15px;
+        border-radius: 40px;
+        border:1px solid white;
+        background-color: black;
+        color: white;
+        width: 200px;
+    }
+
+    h3{
+  display: flex;
+  justify-content: flex-start;
+  color: crimson;
+}
+.text{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+    .box{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 90%;
+        gap: 20px;
+    }
+    img{
+        width: 60%;
+        border-radius: 10px;
+    }
+    .right{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    h1{
+        color: white;
+        text-transform: uppercase;
+    }
+    .btns{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid gray;
+        gap: 10px;
+    }
+    .btn{
+        text-transform: uppercase;
+        color: white;
+        cursor: pointer;
+        border: none;
+        background-color: black;
+    }
+    button:hover{
+        border-bottom: 1px solid crimson;
+    }
+    .search-btn{
+        border: none;
+        background-color: black;
+    }
+    .text{
+        padding: 10px;
+        margin-top: 20px;
+        border-bottom: 1px solid gray;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 400px;
+    }
+    span{
+        color: gray;
+    }
+   .inp{
+    margin-left: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+    h2{
+        color:yellow
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="text">
+              <h3>Superb<span class="span"><b>Hero.</b></span></h3>
+            </div>
+                <div class="input">
+                    <input type="search" placeholder="Search your superhero here...">
+                    <button class="search-btn">🔎</button>
+                </div>
+        </div>
+        <div class="box"> 
+                <img src="">
+            <div class="right">
+                <h1></h1>
+                <div class="btns">
+                    <button class="btn"><b>powerstats</b></button>
+                    <button class="btn"><b>biography</b></button>
+                    <button class="btn"><b>apperance</b></button>
+                    <button class="btn"><b>connections</b></button>
+                </div>
+                <div class="colums">
+            <div class="text">
+                <span>intelligence</span>
+                <h2></h2>
+            </div>
+            <div class="text">
+                <span>strength</span>
+                <h2></h2>
+            </div>
+            <div class="text">
+                <span>speed</span>
+                <h2></h2>
+            </div>
+<div class="text">
+                <span>durability</span>
+                <h2></h2>
+            </div>
+            <div class="text">
+                <span>power</span>
+                <h2></h2>
+            </div>
+            <div class="text">
+                <span>intelligence</span>
+                <h2></h2>
+            </div>
+        </div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+        const img = document.querySelector("img");
+        const h1 = document.querySelector("h1");
+        const search = document.querySelector(".search-btn");
+        const input = document.querySelector("input");
+
+        async function superHero() {
+            const url = `https://www.superheroapi.com/api.php/727054372039115/search/${input.value}`;
+
+            const response = await fetch(url);
+            const data = await response.json();
+
+            console.log(data);
+
+            const hero = data.results[0];
+
+            img.src = hero.image.url;
+            h1.innerHTML = hero.name;
+        }
+
+        search.addEventListener("click", superHero);
+</script>
+</body>
+</html>
